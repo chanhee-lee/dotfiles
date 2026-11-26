@@ -108,6 +108,14 @@ if want shell; then
       || fail "oh-my-zsh"
   fi
   [ -d "$HOME/.tmux/plugins/tpm" ] || git clone -q https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm" || fail "tpm"
+  # tpm only fetches the plugins .tmux.conf names on `prefix + I`. Do it here, or a machine where nobody pressed
+  # it has no tmux-resurrect and restores nothing after a tmux restart (the Mac mini, 2026-11-26).
+  if [ -e "$HOME/.tmux.conf" ] && [ -x "$HOME/.tmux/plugins/tpm/bin/install_plugins" ]; then
+    TMUX_PLUGIN_MANAGER_PATH="$HOME/.tmux/plugins/" PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" \
+      "$HOME/.tmux/plugins/tpm/bin/install_plugins" >/dev/null 2>&1 || fail "tmux plugins (run prefix + I inside tmux)"
+  else
+    note "tmux plugins — ~/.tmux.conf is not linked yet; after stow, press prefix + I inside tmux"
+  fi
 fi
 
 # --- runtimes: npm/pipx globals, Rust + recon, pyenv, maestro ---------------------------

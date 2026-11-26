@@ -57,7 +57,11 @@ touch ~/.zshrc.local
 ```bash
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 ```
-Open tmux, then press `prefix + I` to install plugins via tpm.
+Then install the plugins `.tmux.conf` names (resurrect, continuum, yank). tpm does not fetch them by itself:
+```bash
+~/.tmux/plugins/tpm/bin/install_plugins   # or press prefix + I inside tmux
+```
+`mac/bootstrap.sh` does both steps. Without them a tmux restart restores nothing.
 
 ### 10. Neovim plugins
 Open nvim — lazy.nvim will auto-install plugins on first launch.
