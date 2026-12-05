@@ -1,0 +1,5 @@
+{
+  // chanOS integration: plan-board phases and track tags per session
+  "planBoardDir": "~/.claude/plan-board",
+  "trackFile": "~/.claude/chanos-track.json"
+}
