@@ -13,7 +13,9 @@ blinking = "On"
 shape = "Block"
 
 [font]
-normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
+# "JetBrainsMono NF Won" = JetBrainsMono Nerd Font plus a ₩ glyph (the original has none, so macOS
+# borrowed a too-wide one that overlapped the next letter). Built and installed by ~/dotfiles/mac/fonts.
+normal = { family = "JetBrainsMono NF Won", style = "Regular" }
 size = 14.0
 
 # [font.normal]

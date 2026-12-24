@@ -5,7 +5,7 @@
 #   bash -c "$(curl -fsSL https://raw.githubusercontent.com/chanhee-lee/dotfiles/main/mac/bootstrap.sh)"
 #
 #   --only=brew,apps   run just these steps      --skip=apps   skip these steps
-#   steps: brew apps extras shell runtimes github dotfiles chanos
+#   steps: brew apps extras shell runtimes github dotfiles fonts chanos
 #
 # Interactive points: your Mac password (once), App Store sign-in, GitHub login in the browser.
 # Everything else is unattended. A summary of failures and manual steps prints at the end.
@@ -174,6 +174,18 @@ if want dotfiles; then
     stow -d "$HOME/dotfiles" -t "$HOME" . && note "stowed" || fail "stow dotfiles"
     touch "$HOME/.zshrc.local"
   fi
+fi
+
+# --- fonts: patched terminal font (JetBrainsMono NF + ₩), built by mac/fonts/patch-won.py ---
+if want fonts; then
+  say "Fonts"
+  FONT_SRC="$HOME/dotfiles/mac/fonts"; [ -d "$FONT_SRC" ] || FONT_SRC="$KIT_DIR/fonts"
+  mkdir -p "$HOME/Library/Fonts"
+  for f in "$FONT_SRC"/*.ttf; do
+    [ -e "$f" ] || { fail "no fonts in $FONT_SRC"; break; }
+    if cmp -s "$f" "$HOME/Library/Fonts/$(basename "$f")"; then note "$(basename "$f") — already installed"
+    else cp "$f" "$HOME/Library/Fonts/" && note "installed $(basename "$f")" || fail "install $(basename "$f")"; fi
+  done
 fi
 
 # --- chanos: clone the config repo, then hand off to its private bootstrap ---------------

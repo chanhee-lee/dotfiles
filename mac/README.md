@@ -29,6 +29,7 @@ You get asked three times: your Mac password, App Store sign-in, GitHub login in
 | `runtimes` | npm / pipx globals, Rust + `recon`, pyenv 3.11.3 + `venv`, Maestro |
 | `github` | SSH keys, `gh auth login` |
 | `dotfiles` | clone this repo, `stow` it (old files kept as `*.pre-dotfiles`) |
+| `fonts` | installs `fonts/*.ttf` into `~/Library/Fonts`: JetBrainsMono NF Won, the terminal font with a ₩ added (`fonts/patch-won.py` rebuilds it) |
 | `chanos` | clone `chanos`, then run its private `scripts/chanos-bootstrap` (data repos, vaults, code repos, `install.sh`, qmd) |
 
 Run some steps only: `./bootstrap.sh --only=apps,extras` · skip some: `--skip=runtimes`.
